@@ -52,7 +52,6 @@ in
   ) config.selfprivacy.stateVersion;
 
   services.dbus.implementation = config.selfprivacy.workarounds.dbusImplementation;
-  boot.initrd.systemd.enable = config.selfprivacy.workarounds.initrdImplementation == "systemd";
 
   fileSystems."/" = {
     device = lib.mkIf (config.selfprivacy.server.rootPartition != null) (
@@ -195,7 +194,7 @@ in
   nixpkgs.overlays = [
     (import ./overlay.nix config.nixpkgs.hostPlatform.system)
   ];
-  services.journald.extraConfig = "SystemMaxUse=500M";
+  services.journald.settings.Journal.SystemMaxUse = "500M";
   # TODO must be configurable and determined at nixos-infect stage
   swapDevices = [
     {

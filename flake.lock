@@ -2,16 +2,16 @@
   "nodes": {
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796961681,
-        "narHash": "sha256-qKfKNbrQdLlr6oLhAnLBy0DauTxLahtUDAolnDLX+2s=",
+        "lastModified": 1797243615,
+        "narHash": "sha256-cYyke1a3amlesLdu33moyhg7741pkxk5mSHfta6kYyo=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "d80303f81960ce9fb2a936d5346dc2d84b847b6f",
+        "rev": "58ac2f0e900fb9d4929b18f4e4c5864aeabeb978",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -29,15 +29,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1795691034,
-        "narHash": "sha256-3mA0qIIejXGYCykWWQnXPtQ2k692C+HU6rDolPJ1kLI=",
-        "ref": "refs/tags/3.9.2",
-        "rev": "ad0fdab3a5309385f0859afb31489798e704661b",
-        "revCount": 2102,
+        "lastModified": 1796140999,
+        "narHash": "sha256-yULEf/TaNJ74V8bjW0xHj2xzucmP8fMsalh0iRBSahs=",
+        "ref": "nhnn/chore-groundwork-for-nixos-26.11/xusyxvkyzsuu",
+        "rev": "379b06304077ca5ea9bfee96b35bd21db4c347e7",
+        "revCount": 2104,
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-rest-api.git"
       },
       "original": {
+        "ref": "nhnn/chore-groundwork-for-nixos-26.11/xusyxvkyzsuu",
         "type": "git",
         "url": "https://git.selfprivacy.org/SelfPrivacy/selfprivacy-rest-api.git"
       }
