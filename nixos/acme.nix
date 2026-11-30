@@ -30,7 +30,8 @@ let
   dnsCredentialsTemplate = dnsCredentialsTemplates.${cfg.dns.provider};
   acme-env-filepath = "/var/lib/selfprivacy/acme-env";
   secrets-filepath = "/etc/selfprivacy/secrets.json";
-  dnsPropagationCheckExceptions = [ "DIGITALOCEAN" ];
+  checkDnsPropagation =
+    cfg.dns.provider != "DIGITALOCEAN" && !cfg.dns.forceDisableDnsPropagationCheck;
 in
 {
   users.groups.acmereceivers.members = [ "nginx" ];
@@ -55,10 +56,8 @@ in
         group = "acmereceivers";
         dnsProvider = lib.strings.toLower cfg.dns.provider;
         environmentFile = acme-env-filepath;
-        dnsPropagationCheck =
-          !(
-            (lib.elem cfg.dns.provider dnsPropagationCheckExceptions) || cfg.dns.forceDisableDnsPropagationCheck
-          );
+        dnsAuthoritativePropagationCheck = checkDnsPropagation;
+        dnsRecursivePropagationCheck = checkDnsPropagation;
       };
       "root-${domain}" = {
         domain = domain;

@@ -70,7 +70,7 @@ in
     server.enable = true;
 
     # kanidm with Rust code patches for OAuth and admin passwords provisioning
-    package = pkgs.kanidmWithSecretProvisioning_1_11;
+    package = pkgs.kanidmWithSecretProvisioning_1_12;
 
     server.settings = {
       inherit domain;

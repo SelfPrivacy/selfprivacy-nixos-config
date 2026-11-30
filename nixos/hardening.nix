@@ -3,7 +3,7 @@
   security.lockKernelModules = true;
   security.protectKernelImage = true;
   security.forcePageTableIsolation = true;
-  security.unprivilegedUsernsClone = true;
+  security.allowUserNamespaces = true;
 
   security.apparmor.enable = true;
   security.apparmor.killUnconfinedConfinables = true;

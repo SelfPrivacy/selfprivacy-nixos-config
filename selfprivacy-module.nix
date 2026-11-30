@@ -248,7 +248,7 @@ with lib;
     workarounds = {
       deleteNextcloudAdmin = mkOption {
         description = ''
-          Whether to delete an admin user, which is initially created
+          Whether to delete the local Nextcloud admin user created by older installations.
         '';
         type = types.bool;
         default = false;
@@ -262,17 +262,6 @@ with lib;
           "broker"
         ];
         default = "dbus"; # legacy
-      };
-      # Should be removed after NixOS 26.11
-      initrdImplementation = mkOption {
-        description = ''
-          Which initrd implementation to use
-        '';
-        type = types.enum [
-          "legacy"
-          "systemd"
-        ];
-        default = "systemd";
       };
     };
   };

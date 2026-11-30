@@ -177,11 +177,9 @@ def main(sieve_root: Path, dry_run: bool = True):
     )
 
     if any([skipped, lookup_failed, not accounts, moves_failed]):
-        print(
-            """
+        print("""
 We strongly recommend reviewing and remediating all potential issues before
-running with `--execute`. Specific details can be found further up."""
-        )
+running with `--execute`. Specific details can be found further up.""")
 
     if moved:
         print(
@@ -190,38 +188,30 @@ running with `--execute`. Specific details can be found further up."""
         )
 
     if skipped and accounts:
-        print(
-            f"""
+        print(f"""
 - {color(f"{skipped} paths in {(sieve_root)!s} were skipped.", YELLOW)}
   These were not a directory or did not contain a ./scripts directory.
-  They should be reviewed but can most likely be deleted."""
-        )
+  They should be reviewed but can most likely be deleted.""")
 
     if lookup_failed:
-        print(
-            f"""
+        print(f"""
 - {color(f"{lookup_failed} account lookups failed.", YELLOW)}
   This could be a problem, because we cannot migrate the Sieve script
   directory into the home directory without finding the owner of the
-  directory."""
-        )
+  directory.""")
 
     if not accounts:
-        print(
-            f"""
+        print(f"""
 - {color("No Sieve script directories were found.", RED)}
   Make sure you are passing the correct `sieve_root` argument. It must match
   your `mailserver.sieveDirectory` setting. In practise this may also happen
-  if simply no account has Sieve scripts."""
-        )
+  if simply no account has Sieve scripts.""")
 
     if moves_failed:
-        print(
-            f"""
+        print(f"""
 - {color(f"{moves_failed} Sieve script directories could not be renamed", RED)}
   No reason to panic, but the script tried to rename a Sieve script directory
-  and that triggered and error. Check further up what went wrong."""
-        )
+  and that triggered and error. Check further up what went wrong.""")
 
     if dry_run:
         print(f"\n{color('No changes were made.', YELLOW)}")
@@ -231,12 +221,10 @@ running with `--execute`. Specific details can be found further up."""
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(
-        description="""
+    parser = argparse.ArgumentParser(description="""
         NixOS Mailserver Migration #5: Sieve script directory migration
         (https://nixos-mailserver.readthedocs.io/en/latest/migrations.html#sieve-script-directory-migration)
-    """
-    )
+    """)
     parser.add_argument(
         "sieve_root", type=Path, help="Path to the `mailserver.sieveDirectory`"
     )

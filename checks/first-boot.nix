@@ -203,7 +203,8 @@ let
             certs.${domain} = {
               dnsProvider = lib.mkForce "rfc2136";
               environmentFile = lib.mkForce rfc2136Environment;
-              dnsPropagationCheck = lib.mkForce false;
+              dnsAuthoritativePropagationCheck = lib.mkForce false;
+              dnsRecursivePropagationCheck = lib.mkForce false;
             };
             certs."root-${domain}".webroot = lib.mkForce "/var/lib/acme/acme-challenge";
           };

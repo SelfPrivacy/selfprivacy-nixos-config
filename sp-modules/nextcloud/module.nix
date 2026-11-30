@@ -7,7 +7,6 @@
 }:
 let
   inherit (import ./common.nix config)
-    admin-pass-filepath
     domain
     override-config-fp
     sp
@@ -146,9 +145,7 @@ in
             options = [
               "bind"
               "x-systemd.required-by=nextcloud-setup.service"
-              "x-systemd.required-by=nextcloud-secrets.service"
               "x-systemd.before=nextcloud-setup.service"
-              "x-systemd.before=nextcloud-secrets.service"
             ];
           };
         };
@@ -170,21 +167,6 @@ in
             nextcloud-cron.serviceConfig.Slice = "nextcloud.slice";
             nextcloud-update-db.serviceConfig.Slice = "nextcloud.slice";
             nextcloud-update-plugins.serviceConfig.Slice = "nextcloud.slice";
-            nextcloud-secrets = {
-              before = [ "nextcloud-setup.service" ];
-              requiredBy = [ "nextcloud-setup.service" ];
-              serviceConfig.Type = "oneshot";
-              path = with pkgs; [
-                coreutils
-              ];
-              script = ''
-                if [ ! -f "${admin-pass-filepath}" ]; then
-                  cat /dev/urandom | tr -dc 'a-zA-Z0-9' | head -c 32 > ${admin-pass-filepath}
-                  chown nextcloud:nextcloud ${admin-pass-filepath}
-                  chmod 440 ${admin-pass-filepath}
-                fi
-              '';
-            };
           };
           slices.nextcloud = {
             description = "Nextcloud service slice";
@@ -238,9 +220,6 @@ in
             dbtype = "sqlite";
             dbuser = "nextcloud";
             dbname = "nextcloud";
-            # TODO review whether admin user is needed at all - admin group works
-            adminpassFile = admin-pass-filepath;
-            adminuser = "admin";
           };
         };
         services.nginx.virtualHosts.${hostName} = {
@@ -376,7 +355,9 @@ in
             ''
             (lib.optionalString deleteNextcloudAdmin ''
               if [[ ! -f /var/lib/nextcloud/.admin-user-deleted ]]; then
-                ${occ} user:delete admin
+                if ${occ} user:info admin >/dev/null 2>&1; then
+                  ${occ} user:delete admin
+                fi
                 touch /var/lib/nextcloud/.admin-user-deleted
               fi
             '')
