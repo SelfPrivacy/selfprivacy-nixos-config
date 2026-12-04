@@ -46,6 +46,8 @@ in
           "https://acme-v02.api.letsencrypt.org/directory";
       reloadServices = [ "nginx" ];
       dnsResolver = "8.8.8.8:53";
+      # https://blog.google/security/keeping-https-connections-safe-in-chrome
+      keyType = "ec384";
     };
     certs = {
       "${domain}" = {
