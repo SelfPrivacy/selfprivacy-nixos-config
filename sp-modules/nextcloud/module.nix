@@ -84,7 +84,7 @@ in
     enableImagemagick =
       (lib.mkOption {
         type = types.bool;
-        default = true;
+        default = false;
         description = "Enable ImageMagick";
       })
       // {
@@ -194,6 +194,7 @@ in
           enable = true;
           package = selectedPackage;
           inherit hostName;
+          enableImagemagick = cfg.enableImagemagick;
 
           # Use HTTPS for links
           https = true;
