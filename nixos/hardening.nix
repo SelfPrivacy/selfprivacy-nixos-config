@@ -23,6 +23,19 @@
 
   security.sudo.enable = false;
 
+  # reduce local privilege-escalation surface (CVE-2026-136270).
+  security.wrappers = {
+    su.enable = false;
+    sg.enable = false;
+    newgrp.enable = false;
+    mount.enable = false;
+    umount.enable = false;
+    fusermount.enable = false;
+    fusermount3.enable = false;
+    newuidmap.enable = false;
+    newgidmap.enable = false;
+  };
+
   boot.kernel.sysctl = {
     "net.ipv4.ip_forward" = 1; # TODO why is it here by default, for VPN only?
     "kernel.core_pattern" = "|${pkgs.coreutils}/bin/false"; # Ignore coredumps
