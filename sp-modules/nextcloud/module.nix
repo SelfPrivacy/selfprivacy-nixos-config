@@ -17,9 +17,10 @@ let
   auth-passthru = config.selfprivacy.passthru.auth;
   deleteNextcloudAdmin = config.selfprivacy.workarounds.deleteNextcloudAdmin;
   cfg = sp.modules.nextcloud;
-  currentVersion = "34";
+  currentVersion = "35";
   versions = [
     currentVersion
+    "34"
     "33"
     "32"
   ];
