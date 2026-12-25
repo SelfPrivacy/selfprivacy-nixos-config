@@ -29,10 +29,6 @@ let
     }) modules;
 
   baseModulesConfiguration = mkServiceSettings baseSpModules false // {
-    nextcloud = {
-      enable = true;
-      location = "sda";
-    };
     monitoring = {
       enable = true;
       location = "sda";

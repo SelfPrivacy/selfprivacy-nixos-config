@@ -1,0 +1,3 @@
+from sp_test import get
+
+get("/alive")

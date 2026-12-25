@@ -6,6 +6,12 @@
     {
       nixosModules.default = import ./module.nix;
 
+      testModule = import ./tests/offline.nix;
+      tests = {
+        default = ./test.py;
+        webdav = ./tests/webdav.py;
+      };
+
       meta =
         { lib, ... }:
         {

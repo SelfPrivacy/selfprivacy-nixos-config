@@ -14,6 +14,8 @@
         ];
       };
 
+      tests.delivery = ./tests/delivery.py;
+
       meta =
         { ... }:
         {

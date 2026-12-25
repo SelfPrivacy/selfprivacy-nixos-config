@@ -5,6 +5,7 @@
     { ... }:
     {
       nixosModules.default = import ./module.nix;
+      tests.default = ./test.py;
 
       meta =
         { lib, ... }:

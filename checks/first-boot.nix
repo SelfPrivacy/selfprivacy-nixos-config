@@ -11,7 +11,13 @@ let
 
   testLib = import ../lib/nixos-test.nix { inherit inputs nixpkgs self; };
 
-  domain = "example.test";
+  userdata = testLib.mkTestUserdata (
+    lib.recursiveUpdate {
+      domain = "example.test";
+      hostname = "first-boot";
+    } (testHooks.userdataOverrides or { })
+  );
+  inherit (userdata) domain;
   acmeIp = "10.20.30.2";
   targetIp = "10.20.30.3";
 
@@ -162,14 +168,7 @@ let
   systemParts = testLib.mkTestSystem {
     inherit system;
     spModules = testHooks.spModules or testLib.baseSpModules;
-    userdata = testLib.mkTestUserdata (
-      {
-        modules.nextcloud.enable = false;
-        domain = domain;
-        hostname = "first-boot";
-      }
-      // (testHooks.userdataOverrides or { })
-    );
+    inherit userdata;
     extraModules = [
       (
         { config, ... }:
@@ -214,7 +213,7 @@ let
   };
 in
 pkgs.testers.runNixOSTest {
-  name = "selfprivacy-first-boot";
+  name = testHooks.name or "selfprivacy-first-boot";
 
   node.specialArgs = systemParts.specialArgs;
   node.pkgsReadOnly = false;
@@ -229,12 +228,6 @@ pkgs.testers.runNixOSTest {
 
   testScript = ''
     import json
-
-    def wait_for_https(subdomain, path="/"):
-      return machine.wait_until_succeeds(
-        f"curl --fail --silent --show-error --cacert ${testCertificates}/root_ca.crt https://{subdomain}.${domain}{path}",
-        timeout=120,
-      )
 
     acme.start()
     acme.wait_for_unit("bind.service")
@@ -260,10 +253,10 @@ pkgs.testers.runNixOSTest {
     domain_info = graphql_response["data"]["system"]["domainInfo"]
     assert domain_info == {
       "domain": "${domain}",
-      "hostname": "first-boot",
-      "provider": "CLOUDFLARE",
+      "hostname": ${builtins.toJSON userdata.hostname},
+      "provider": ${builtins.toJSON userdata.dns.provider},
     }, graphql_response
-    assert graphql_response["data"]["system"]["settings"]["timezone"] == "Etc/UTC", graphql_response
+    assert graphql_response["data"]["system"]["settings"]["timezone"] == ${builtins.toJSON userdata.timezone}, graphql_response
 
     ${testHooks.testScript or ""}
 

@@ -20,6 +20,59 @@ which returns one or more attributes, containing NixOS configurations (created w
 
 **Moved to [documentation on selfprivacy.org](https://selfprivacy.org/docs/theory/selfprivacy_modules/)**
 
+## Module integration tests
+
+Each entry in a module's `tests` flake output defines a named scenario.
+A path is shorthand for `{ script = ./test.py; }`.
+For example, next to `nixosModules.default` in `sp-modules/gitea/flake.nix`:
+
+```nix
+tests.default = ./test.py;
+```
+
+CI runs scenarios together in one VM by default. To run a scenario in its
+own VM, supply a NixOS module alongside the script:
+
+```nix
+tests.custom = {
+  script = ./tests/custom.py;
+  module = ./tests/custom.nix;
+};
+```
+
+Use `module = { };` for isolation without configuration changes. For setup
+shared by every scenario of a service, export `testModule` next to `tests`
+(see `sp-modules/nextcloud/flake.nix`).
+
+Each script runs as a standalone Python program inside the server VM:
+
+```python
+from sp_test import get_json
+
+assert get_json("/api/healthz")["status"] == "pass"
+```
+
+```sh
+nix build -L .#checks.x86_64-linux.module-tests # run the CI suite
+nix build -L .#checks.x86_64-linux.module-gitea-default # run specific module test
+nix build -L .#checks.x86_64-linux.module-nextcloud-webdav
+```
+
+Test SDK provides configured HTTP session and helpers for creating users:
+
+```python
+from sp_test import create_user, http_session, login_user_panel
+
+user = create_user("alice")
+with http_session() as session:
+    login_user_panel(session, user)
+    # Make authenticated requests to the user panel here.
+```
+
+`create_user` creates the user via GraphQL and enrolls a random password and
+TOTP in Kanidm. Use `user.auth_token()` for a Kanidm token.
+See `sp-modules/simple-nixos-mailserver/tests/delivery.py` for example.
+
 ## Maintenance of this repo
 
 ### Updating flake inputs
