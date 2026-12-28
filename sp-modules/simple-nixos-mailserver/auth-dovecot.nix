@@ -112,7 +112,6 @@ let
   oauth-client-id = "mailserver";
   oauth-client-secret-fp = "${keysPath}/${group}/kanidm-oauth-client-secret";
   oauth-secret-ExecStartPreScript = pkgs.writeShellScript "${oauth-client-id}-create-client-secret.sh" ''
-    set -o xtrace
     [ -f "${oauth-client-secret-fp}" ] || \
       "${lib.getExe pkgs.openssl}" rand -base64 32 | tr "\n:@/+=" "012345" > "${oauth-client-secret-fp}"
   '';

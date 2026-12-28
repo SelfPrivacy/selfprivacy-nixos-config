@@ -319,8 +319,6 @@ in
         lib.mkMerge [
           (waitForURL oauthDiscoveryURL 10 10)
           (lib.mkAfter ''
-            set -o xtrace
-
             # Check if LDAP is already configured
             ldap_line="$(${exe} admin auth list | grep LDAP | head -n 1)"
 
